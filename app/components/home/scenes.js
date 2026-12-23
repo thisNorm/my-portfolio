@@ -4,7 +4,7 @@ const aliases={projects:'dm',work:'dm',skills:'contact',awards:'voice',career:'f
 const target=aliases[location.hash.slice(1)]
 if(typeof target==='string')history.replaceState(null,'','#'+target)
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],pages=all('main>section');
-for(const b of all('.awards button,.photos button:not(#playTalk)'))b.onclick=()=>{const im=b.querySelector('img');$('#zoom img').src=im.src;$('#zoom img').alt=im.alt;$('#zoom').showModal()};
+for(const b of all('.terminal,.awards button,.photos button:not(#playTalk)'))b.onclick=()=>{const im=b.querySelector('img');$('#zoom img').src=im.src;$('#zoom img').alt=im.alt;$('#zoom').showModal()};
 for(let i=0;i<100;i++){let v=document.createElement('i');v.style.height=10+85*Math.pow(Math.sin(i*.12),2)*Math.abs(Math.cos(i*2.18))+'%';v.style.animationDelay=-i*.13+'s';$('.sound').append(v)}
 for(const sel of ['.ticket div','.talk p'])all(sel).forEach((v,i)=>v.style.setProperty('--d',(.12+i*.65)+'s'));
 let current=0,still=false;

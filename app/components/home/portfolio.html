@@ -30,9 +30,10 @@
 <div class="ledger"><span>피그지오 · 전송 이력 예시</span><button id="retry">다른 이력 보기 ↻</button><div class="retryTrack"><b id="retryFirst">성공</b><i>→</i><span id="retryNext">중복 오류</span><i>→</i><strong id="retryResult">재전송 제외</strong></div></div>
 <div class="notes"><article><h2>농가에서 먼저 저장하는 이유</h2>중앙 매니저가 두 차례, 하루가량씩 멈췄을 때도 현장 기록은 남았습니다. 농가에서 데이터를 먼저 저장하기 때문입니다. 엣지는 10분마다 상태를 보내고 응답으로 업데이트 예약을 받습니다. 별도 조회를 줄인 대신 적용이 한 주기 늦어질 수 있습니다.</article><article><h2>클라우드팀에 제안한 화면과 API</h2>농가의 소리 분석 결과를 엣지 대시보드에서 보여주고, 클라우드팀에 화면 구성과 API 요청·응답 예시를 전달했습니다. 이를 바탕으로 피그지오에 소리 분석 화면이 생겼습니다. 사람·차량 정보는 기존 수신 항목을 활용하고 알림톡 발송 조건과 문안도 제안했습니다.</article><article><h2>성공한 전송이 실패로 보인 이유</h2>뒤늦게 온 중복 오류가 앞선 성공을 가렸습니다. 기침 분석 결과는 장치 ID·파일명·결과 시각이 같은 성공 기록이 있으면 수동 재전송 목록에서 뺍니다. 다만 수신 후 응답만 끊기면 중복될 수 있고, 전송 시도 전에 멈추면 이력이 남지 않습니다.</article></div><small><b>장비 한 대 준비에 1시간 넘게 걸렸습니다.</b> OS 이미지와 장비별 설정 스크립트를 만든 뒤로는 보통 30분 안에 준비를 마칩니다. 사무실에서 장치 연동을 시험하고 현장 장애에는 원격으로 대응합니다.</small></section>
 <section id="gate" class="dark" aria-label="FaceGate · 출입과 근태">
-<div class="terminal"><img loading="lazy" decoding="async" src="/unfold/facegate-terminal.webp" alt="실제 안드로이드 출입 단말 화면"><i></i></div>
 <div class="label">인포벨리코리아　 /　 FaceGate</div>
+<div class="gateDemo"><button class="terminal" aria-label="출입 단말 화면 확대" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="/unfold/facegate-terminal.webp" alt="실제 안드로이드 출입 단말 화면"><i></i></button>
 <div class="access"><small>출입 동작 재현</small><b>권한 동기화</b><b>서버 연결 끊김</b><b>단말에서 출입 판단</b></div><div class="ticket"><small>근태 연동 재현　 /　 시험 단말 2대</small><div>통과 당시 <b>입구</b></div><div>설정 변경 <b>출구</b></div><div>기존 기록 <b>출근 유지</b></div></div>
+</div>
 <div class="notes"><article><h2>서버 연결이 끊겨도 단말에서 출입을 판단합니다</h2>신사옥용 Android 게이트 단말과 실내 전화기, 서버, 관리자 웹을 개발했습니다. 단말에 출입 권한을 미리 동기화하고, 얼굴 검출과 인식은 내장 NPU로 옮겼습니다. 대기 중에는 검출 간격을 2.5초로 늘려 부하를 줄였습니다.<small>얼굴 검출 경로 중앙값 305 → 23ms · 44개 장면, 176회 호출 · 이미지 축소 포함, 출입 처리 전체 시간 제외</small></article><article><h2>입구를 출구로 바꾸자 과거 출근 기록도 바뀌었습니다</h2>그룹웨어 운영 서버에 시험 단말 두 대를 연결해 발견한 문제입니다. 담당자와 협의해 기록을 저장할 당시의 입·출구 구분으로 근태를 계산하도록 바꿨습니다. 재시험에서 이전 출근 시각이 유지됐습니다. 오프라인 기록은 서버가 수신한 시점을 기준으로 합니다.</article></div></section>
 <section id="research" class="dark" aria-label="ETRI · AegisView">
 <div class="label">한국전자통신연구원 (ETRI)　 /　 자율형IoT연구실　·　연구연수</div>
