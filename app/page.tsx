@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import CareerSection from "./components/CareerSection";
 import PortfolioHome from "./components/PortfolioHome";
 
 // Career months are computed from today's date, so the static page is refreshed hourly.
@@ -10,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <PortfolioHome career={<CareerSection />} />;
+  return <PortfolioHome />;
 }
