@@ -630,6 +630,14 @@ resize();select(0)
 const initialScene=pages.find(page=>'#'+page.id===location.hash)
 if(initialScene&&initialScene!==pages[0]){
  // Jump directly to the selected chapter after the scene markup has settled.
- initialScene.scrollIntoView({behavior:'instant',block:'start'})
+ const align=()=>initialScene.scrollIntoView({behavior:'instant',block:'start'})
+ align()
+ // Late font swaps can change the height of preceding scenes.
+ const settled=async()=>{
+  await document.fonts.ready
+  if(location.hash==='#'+initialScene.id && Math.abs(initialScene.getBoundingClientRect().top)<innerHeight/3)align()
+ }
+ if(document.readyState==='complete')settled()
+ else window.addEventListener('load',settled,{once:true})
 }
 }
