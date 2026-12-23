@@ -10,7 +10,7 @@ Personal portfolio at https://www.thisnorm.dev — Next.js 16 App Router, React 
 - Home content is static in `app/components/portfolioData.ts`; edit copy there, not in JSX.
 - The site is a single page: `/projects` and `/projects/:slug` permanently redirect to `/#projects`, and `app/sitemap.ts` lists only the home URL.
 - `app/api/visit/route.ts` is the visitor counter (Sanity `visitor` document, needs `SANITY_API_TOKEN`).
-- Site-wide title and description live once in `app/site.ts`; `app/layout.tsx` and `app/opengraph-image.tsx` (generated OG image, fetches a Noto Sans KR subset at build time) read them.
+- Site-wide title and description live once in `app/site.ts` and are read by `app/layout.tsx`. The shared preview is `app/opengraph-image.jpg` (1200×630) with `app/opengraph-image.alt.txt`.
 
 ## Commands
 

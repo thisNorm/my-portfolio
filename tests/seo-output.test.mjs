@@ -36,11 +36,15 @@ test("home page emits consistent indexable metadata", async () => {
   assert.doesNotMatch(html, MOJIBAKE);
 });
 
-test("OG image is a 1200x630 PNG", async () => {
-  const png = await readFile(built("server/app/opengraph-image.body"));
-  assert.equal(png.subarray(1, 4).toString(), "PNG");
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
+test("share cards use the same 1200x630 JPEG", async () => {
+  const html = await readBuilt("server/app/index.html");
+  const url = meta(html, "property", "og:image");
+  assert.equal(new URL(url).pathname, "/opengraph-image.jpg");
+  assert.equal(meta(html, "name", "twitter:image"), url);
+  assert.equal(meta(html, "property", "og:image:type"), "image/jpeg");
+  assert.equal(meta(html, "property", "og:image:width"), "1200");
+  assert.equal(meta(html, "property", "og:image:height"), "630");
+  assert.match(meta(html, "property", "og:image:alt"), /황규범/);
 });
 
 test("robots.txt allows crawling and points at the www sitemap", async () => {

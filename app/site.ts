@@ -1,4 +1,4 @@
-// Site-wide identity shared by metadata and the generated OG image.
+// Site-wide identity for page and social metadata.
 export const siteUrl = "https://www.thisnorm.dev";
 export const siteName = "황규범";
 export const siteRole = "Backend Engineer · AI Systems & Automation";
