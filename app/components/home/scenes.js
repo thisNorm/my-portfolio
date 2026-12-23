@@ -400,11 +400,6 @@ function update(){
 }
 const geometry=new ResizeObserver(invalidatePositions)
 for(const page of pages)geometry.observe(page,{box:'border-box'})
-const initialScene=pages.find(page=>'#'+page.id===location.hash)
-if(initialScene&&initialScene!==pages[0]){
- // Jump directly to the selected chapter before the first animation is scheduled.
- initialScene.scrollIntoView({behavior:'instant',block:'start'})
-}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');motion(reduce.matches);reduce.onchange=()=>motion(reduce.matches);
 $('#pause').onclick=()=>motion(!still);window.addEventListener('scroll',scheduleUpdate,{passive:true});window.addEventListener('resize',invalidatePositions);
 for(const d of all('dialog')){d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
@@ -632,4 +627,9 @@ document.addEventListener('visibilitychange',sync)
 resize();select(0)
 })()
 
+const initialScene=pages.find(page=>'#'+page.id===location.hash)
+if(initialScene&&initialScene!==pages[0]){
+ // Jump directly to the selected chapter after the scene markup has settled.
+ initialScene.scrollIntoView({behavior:'instant',block:'start'})
+}
 }
